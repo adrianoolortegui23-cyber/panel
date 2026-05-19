@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Injertar Xit</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Fondo rojo oscuro */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top, rgba(255,0,0,0.25), transparent 40%),
+    radial-gradient(circle at bottom, rgba(255,0,0,0.15), transparent 50%);
+    filter:blur(20px);
+}
+
+.phone{
+    position:relative;
+    width:370px;
+    height:760px;
+    background:#111;
+    border-radius:30px;
+    overflow:hidden;
+    border:1px solid rgba(255,0,0,0.2);
+    box-shadow:0 0 30px rgba(255,0,0,0.2);
+}
+
+/* PANTALLAS */
+.screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    padding:25px;
+    transition:0.4s;
+    background:#111;
+}
+
+.hidden{
+    display:none;
+}
+
+/* TITULO */
+.title{
+    color:white;
+    font-size:38px;
+    font-weight:800;
+    margin-top:40px;
+}
+
+.subtitle{
+    color:#888;
+    font-size:13px;
+    margin-top:5px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#1b1b1b;
+    border-radius:15px;
+    padding:15px;
+    color:white;
+}
+
+.label{
+    color:#aaa;
+    margin-bottom:10px;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:#262626;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:#ff0000;
+    color:white;
+    font-weight:bold;
+    margin-top:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+    background:#d80000;
+}
+
+.error{
+    color:#ff4a4a;
+    text-align:center;
+    margin-top:12px;
+    display:none;
+}
+
+/* HEADER */
+.header{
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:15px;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+/* APPS */
+.app{
+    width:100%;
+    background:#1a1a1a;
+    border-radius:18px;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+    cursor:pointer;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.app:hover{
+    transform:scale(1.02);
+    border:1px solid rgba(255,0,0,0.3);
+}
+
+.app-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.app img{
+    width:60px;
+    height:60px;
+    border-radius:15px;
+}
+
+.app-name{
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.arrow{
+    color:red;
+    font-size:25px;
+}
+
+/* PANTALLA FINAL */
+
+.center{
+    text-align:center;
+    margin-top:40px;
+}
+
+.game-icon{
+    width:90px;
+    border-radius:20px;
+}
+
+.game-name{
+    color:white;
+    font-size:35px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.small{
+    color:#888;
+    margin-top:5px;
+}
+
+.box{
+    width:100%;
+    height:280px;
+    border:2px dashed #2b2b2b;
+    border-radius:25px;
+    margin-top:35px;
+    padding:25px;
+}
+
+.progress-container{
+    width:100%;
+    height:22px;
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:70px;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#ff0000,#ff3b3b);
+    transition:0.1s;
+}
+
+.percent{
+    color:white;
+    margin-top:15px;
+    font-size:22px;
+}
+
+.success{
+    display:none;
+    margin-top:45px;
+    animation:fade .5s ease;
+}
+
+.check{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:#00c853;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:auto;
+    font-size:45px;
+    color:white;
+    box-shadow:0 0 20px rgba(0,255,100,0.4);
+}
+
+.success-text{
+    color:white;
+    font-size:22px;
+    margin-top:20px;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <!-- LOGIN -->
+    <div class="screen" id="loginScreen">
+
+        <div class="title">
+            Injertar Xit
+        </div>
+
+        <div class="subtitle">
+            panel creado por @skillz_ofc
+        </div>
+
+        <div class="card">
+
+            <div class="label">
+                Acceder
+            </div>
+
+            <input 
+            type="password"
+            id="password"
+            placeholder="Ingrese la contraseña">
+
+            <button onclick="login()">
+                INGRESAR
+            </button>
+
+            <div class="error" id="error">
+                Contraseña incorrecta
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- APPS -->
+    <div class="screen hidden" id="appsScreen">
+
+        <div class="header">
+            Seleccione la Aplicacion
+        </div>
+
+        <!-- FREE FIRE -->
+        <div class="app" onclick="openInject('Free Fire','https://i.imgur.com/Nx6K9ZC.png')">
+
+            <div class="app-left">
+
+                <img src="https://i.imgur.com/Nx6K9ZC.png">
+
+                <div class="app-name">
+                    Free Fire
+                </div>
+
+            </div>
+
+            <div class="arrow">
+                ›
+            </div>
+
+        </div>
+
+        <!-- FREE FIRE MAX -->
+        <div class="app" onclick="openInject('Free Fire MAX','https://i.imgur.com/7lK0M3L.png')">
+
+            <div class="app-left">
+
+                <img src="https://i.imgur.com/7lK0M3L.png">
+
+                <div class="app-name">
+                    Free Fire MAX
+                </div>
+
+            </div>
+
+            <div class="arrow">
+                ›
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INYECTAR -->
+    <div class="screen hidden" id="injectScreen">
+
+        <div class="header" id="headerGame">
+            Free Fire
+        </div>
+
+        <div class="center">
+
+            <img 
+            class="game-icon"
+            id="gameImage"
+            src="https://i.imgur.com/Nx6K9ZC.png">
+
+            <div class="game-name" id="gameName">
+                Free Fire
+            </div>
+
+            <div class="small">
+                Seleccione o arquivo
+            </div>
+
+        </div>
+
+        <div class="box">
+
+            <!-- CARGA -->
+            <div id="loadingArea">
+
+                <div class="progress-container">
+
+                    <div class="progress" id="progress"></div>
+
+                </div>
+
+                <div class="percent" id="percent">
+                    0%
+                </div>
+
+                <button onclick="startInject()">
+                    Iniciar
+                </button>
+
+            </div>
+
+            <!-- SUCCESS -->
+            <div class="success" id="success">
+
+                <div class="check">
+                    ✓
+                </div>
+
+                <div class="success-text">
+                    Injertado correctamente
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function login(){
+
+    let pass = document.getElementById("password").value;
+
+    if(pass === "SENSI23"){
+
+        document.getElementById("loginScreen")
+        .classList.add("hidden");
+
+        document.getElementById("appsScreen")
+        .classList.remove("hidden");
+
+    }else{
+
+        document.getElementById("error")
+        .style.display = "block";
+
+    }
+
+}
+
+function openInject(name,image){
+
+    document.getElementById("appsScreen")
+    .classList.add("hidden");
+
+    document.getElementById("injectScreen")
+    .classList.remove("hidden");
+
+    document.getElementById("gameName").innerText = name;
+
+    document.getElementById("headerGame").innerText = name;
+
+    document.getElementById("gameImage").src = image;
+
+}
+
+function startInject(){
+
+    let progress = document.getElementById("progress");
+    let percent = document.getElementById("percent");
+    let success = document.getElementById("success");
+    let loadingArea = document.getElementById("loadingArea");
+
+    let count = 0;
+
+    let interval = setInterval(() => {
+
+        count++;
+
+        progress.style.width = count + "%";
+
+        percent.innerText = count + "%";
+
+        if(count >= 100){
+
+            clearInterval(interval);
+
+            setTimeout(() => {
+
+                loadingArea.style.display = "none";
+
+                success.style.display = "block";
+
+            },300);
+
+        }
+
+    },40);
+
+}
+
+</script>
+
+</body>
+</html>
